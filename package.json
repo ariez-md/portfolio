@@ -13,8 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "import:listening": "node scripts/import-listening.ts",
-    "data": "node scripts/compute-stats.ts",
-    "import:lastfm": "node scripts/import-lastfm.ts"
+    "data": "node scripts/compute-stats.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
