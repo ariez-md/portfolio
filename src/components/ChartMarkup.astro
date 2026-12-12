@@ -1,0 +1,90 @@
+---
+interface Point {
+  label: string;
+  value: number;
+}
+
+interface Props {
+  variant: 'bars' | 'line';
+  data: Point[];
+  caption?: string;
+}
+
+const { variant, data, caption } = Astro.props;
+const max = Math.max(1, ...data.map((point) => point.value));
+
+const width = 720;
+const height = variant === 'line' ? 120 : 140;
+const gap = 4;
+const step = data.length > 1 ? width / (data.length - 1) : width;
+const barWidth = (width - gap * (data.length - 1)) / Math.max(1, data.length);
+
+const points = data
+  .map((point, index) => `${(index * step).toFixed(1)},${(height - (point.value / max) * height).toFixed(1)}`)
+  .join(' ');
+---
+<figure class="chart-figure">
+  <svg
+    viewBox={`0 0 ${width} ${height + 20}`}
+    role="img"
+    aria-label={data.map((point) => `${point.label}: ${point.value}`).join(', ')}
+    class="chart"
+  >
+    {variant === 'bars'
+      ? data.map((point, index) => {
+          const barHeight = (point.value / max) * height;
+          return (
+            <g>
+              <rect
+                x={index * (barWidth + gap)}
+                y={height - barHeight}
+                width={barWidth}
+                height={Math.max(barHeight, 1)}
+                fill="var(--color-tide)"
+                rx="1.5"
+              />
+              <title>{`${point.label}: ${point.value}`}</title>
+              {point.label && (
+                <text
+                  x={index * (barWidth + gap) + barWidth / 2}
+                  y={height + 16}
+                  text-anchor="middle"
+                  font-size="10"
+                  fill="var(--color-muted)"
+                  font-family="var(--font-mono)"
+                >
+                  {point.label}
+                </text>
+              )}
+            </g>
+          );
+        })
+      : (
+        <>
+          <polyline points={points} fill="none" stroke="var(--color-accent)" stroke-width="1.5" />
+          {data.map((point, index) => (
+            <g>
+              <circle
+                cx={index * step}
+                cy={height - (point.value / max) * height}
+                r="2.5"
+                fill="var(--color-accent)"
+              >
+                <title>{`${point.label}: ${point.value}`}</title>
+              </circle>
+              <text
+                x={index * step}
+                y={height + 15}
+                text-anchor={index === 0 ? 'start' : index === data.length - 1 ? 'end' : 'middle'}
+                font-size="10"
+                fill="var(--color-muted)"
+                font-family="var(--font-mono)"
+              >
+                {point.label}
+              </text>
+            </g>
+          ))}
+        </>)}
+  </svg>
+  {caption && <figcaption class="chart-caption">{caption}</figcaption>}
+</figure>

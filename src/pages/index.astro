@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
+);
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/your-handle' },
+  { label: 'Email', href: 'mailto:you@example.com' },
+];
+---
+<Base>
+  <section class="pt-10 pb-4 sm:pt-16">
+    <h1
+      class="max-w-3xl text-balance font-semibold tracking-[-0.03em]"
+      style="font-size: clamp(2.1rem, 1.35rem + 3.6vw, 4rem); line-height: 1.06;"
+    >
+      <!-- TODO: your name + a claim you can defend in an interview -->
+      I build small, sharp web apps
+      {' '}
+      <span class="text-muted">and write down what broke.</span>
+    </h1>
+
+    <p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
+      TypeScript, Postgres, and too much curiosity about caching. Below are things I
+      actually shipped, along with the decisions I'd defend and the ones I'd redo.
+    </p>
+
+    <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="text-muted underline decoration-line decoration-1 underline-offset-3 hover:text-accent hover:decoration-accent"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="work" class="mt-20">
+    <h2 id="work" class="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+      Selected work
+    </h2>
+
+    <div class="mt-4">
+      {projects.length === 0 && (
+        <p class="py-6 text-sm text-muted">
+          No featured projects yet — add a Markdown file in
+          <code class="font-mono">src/content/projects/</code>.
+        </p>
+      )}
+      {projects.map((project) => (
+        <ProjectCard
+          title={project.data.title}
+          summary={project.data.summary}
+          href={`/projects/${project.id}`}
+          year={project.data.year}
+          stack={project.data.stack}
+          status={project.data.status}
+        />
+      ))}
+    </div>
+
+    <a href="/projects" class="mt-6 inline-block font-mono text-sm text-accent hover:underline">
+      all projects →
+    </a>
+  </section>
+
+  <section aria-labelledby="now" class="mt-20 max-w-2xl">
+    <h2 id="now" class="font-mono text-xs uppercase tracking-[0.18em] text-muted">Now</h2>
+    <p class="mt-4 text-sm leading-relaxed">
+      <!-- Keep this honest and short; update it monthly or delete it. -->
+      Learning Rust by rewriting a CLI I already have in Node. Reading
+      <em>Designing Data-Intensive Applications</em> far too slowly.
+    </p>
+  </section>
+</Base>

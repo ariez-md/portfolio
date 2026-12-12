@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order,
+);
+---
+<Base title="Projects — Your Name" description="Every project, including the unfinished ones.">
+  <section class="pt-10">
+    <h1 class="page-title">Projects</h1>
+    <p class="mt-3 max-w-xl text-sm text-muted">
+      Everything, live or abandoned. Abandoned projects stay listed — they're the
+      honest part.
+    </p>
+  </section>
+
+  <section class="mt-12">
+    {projects.map((project) => (
+      <ProjectCard
+        title={project.data.title}
+        summary={project.data.summary}
+        href={`/projects/${project.id}`}
+        year={project.data.year}
+        stack={project.data.stack}
+        status={project.data.status}
+      />
+    ))}
+  </section>
+</Base>

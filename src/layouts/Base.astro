@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import '../styles/utilities.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Your Name — developer',
+  description = 'Personal projects, write-ups and experiments.',
+} = Astro.props;
+
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Declared before paint so the browser does not flash the wrong theme. -->
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body class="min-h-dvh antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-10 focus:rounded-sm focus:bg-panel focus:px-3 focus:py-2 focus:text-sm"
+    >
+      Skip to content
+    </a>
+
+    <div class="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-6 sm:px-10">
+      <header class="flex items-center justify-between gap-6 py-8">
+        <a href="/" class="font-mono text-sm tracking-tight text-ink hover:text-accent">
+          <!-- TODO: your initials or handle -->
+          arz<span class="text-accent">.</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="flex items-center gap-5 font-mono text-sm text-muted">
+            <li><a href="/projects" class="hover:text-ink">projects</a></li>
+            <li><a href="/about" class="hover:text-ink">about</a></li>
+            <li>
+              <a href="https://github.com/your-handle" rel="me" class="hover:text-ink">github</a>
+            </li>
+            <li>
+              <a href="mailto:you@example.com" class="hover:text-ink">email</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main" class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-24 border-t border-line py-8 font-mono text-xs text-muted">
+        <p>© {year} — built with Astro, Tailwind, and no tracking.</p>
+      </footer>
+    </div>
+  </body>
+</html>

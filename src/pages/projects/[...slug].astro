@@ -1,0 +1,256 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/ChartMarkup.astro';
+import PlayableEmbed from '../../components/PlayableEmbed';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  const stats = await getCollection('stats');
+
+  return [
+    /* Feature pages: a data file rendered by a hand-written template. */
+    ...stats.map((entry) => ({
+      params: { slug: entry.id },
+      props: { kind: 'stats', entry },
+    })),
+    /* Project write-ups: Markdown rendered through the shared layout. */
+    ...projects.map((entry) => ({
+      params: { slug: entry.id },
+      props: { kind: 'project', entry },
+    })),
+  ];
+}
+
+const { kind, entry } = Astro.props;
+const weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const formatDuration = (seconds: number) =>
+  seconds >= 3600 ? `${Math.round(seconds / 360) / 10}h` : `${Math.round(seconds / 60)}m`;
+
+let title = '';
+let summary = '';
+let stats: any = null;
+let Content: any = null;
+let data: any = null;
+
+if (kind === 'project') {
+  ({ Content } = await render(entry));
+  data = entry.data;
+  title = data.title;
+  summary = data.summary;
+} else {
+  stats = entry.data;
+  title = 'Listening, weighted';
+  summary = 'What I actually listen to, ranked by intent instead of stream count.';
+}
+
+const empty = kind === 'stats' && !stats.totals;
+---
+<Base title={`${title} — Your Name`} description={summary}>
+  <article class="pt-10">
+    <a href="/projects" class="font-mono text-xs text-muted hover:text-accent">← projects</a>
+
+    <h1
+      class="mt-6 text-balance font-semibold tracking-[-0.02em]"
+      style="font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem); line-height: 1.1;"
+    >
+      {title}
+    </h1>
+
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">{summary}</p>
+
+    {kind === 'project' && (
+      <dl class="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-y border-line py-4 font-mono text-xs">
+        <div class="flex gap-2">
+          <dt class="text-muted">year</dt>
+          <dd>{data.year}</dd>
+        </div>
+        <div class="flex gap-2">
+          <dt class="text-muted">status</dt>
+          <dd>{data.status}</dd>
+        </div>
+        {data.stack.length > 0 && (
+          <div class="flex gap-2">
+            <dt class="text-muted">stack</dt>
+            <dd>{data.stack.join(', ')}</dd>
+          </div>
+        )}
+        {data.repo && (
+          <div class="flex gap-2">
+            <dt class="text-muted">code</dt>
+            <dd><a href={data.repo} class="underline decoration-line hover:text-accent">repository</a></dd>
+          </div>
+        )}
+        {data.demo && (
+          <div class="flex gap-2">
+            <dt class="text-muted">demo</dt>
+            <dd><a href={data.demo} class="underline decoration-line hover:text-accent">live</a></dd>
+          </div>
+        )}
+      </dl>
+    )}
+
+    {Content && (
+      <div class="prose-body mt-10 pb-4">
+        <Content />
+      </div>
+    )}
+
+    {kind === 'stats' && !empty && (
+      <div class="mt-8">
+        <p class="prose-body text-sm text-muted">
+          Most-streamed lists are wrong. They count shuffle drift, background playlists and
+          whatever the algorithm queued. This ranks by <em>intent</em> — replays, deliberate
+          choice, recency. The weights live in <code>src/lib/stats.ts</code>.
+        </p>
+
+        <dl class="mt-8 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4">
+          {[
+            { label: 'plays', value: stats.totals.plays },
+            { label: 'hours', value: stats.totals.hours },
+            { label: 'songs', value: stats.totals.songs },
+            { label: 'artists', value: stats.totals.artists },
+          ].map((cell) => (
+            <div class="bg-canvas px-4 py-5">
+              <dt class="eyebrow">{cell.label}</dt>
+              <dd class="mt-1 font-mono text-2xl tracking-tight">{cell.value.toLocaleString('en-US')}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-3 font-mono text-xs text-muted">
+          {stats.totals.firstPlay.slice(0, 10)} → {stats.totals.lastPlay.slice(0, 10)} · median gap between
+          plays {formatDuration(stats.medianGapSeconds)}
+        </p>
+
+        <section class="mt-16">
+          <h2 class="eyebrow">Artists, by intent</h2>
+          <ol class="mt-4 border-t border-line">
+            {stats.topArtists.map((artist: any, index: number) => (
+              <li class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+                <span class="flex items-baseline gap-3">
+                  <span class="w-6 font-mono text-xs text-muted">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-sm">{artist.name}</span>
+                </span>
+                <span class="shrink-0 font-mono text-xs text-muted">
+                  {artist.plays} plays · {artist.hours}h
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="mt-16">
+          <h2 class="eyebrow">Tracks I went back to</h2>
+          <p class="mt-2 max-w-xl text-sm text-muted">
+            Ranked, not counted — a track played eleven times on purpose beats one played
+            forty times as background.
+          </p>
+          <ol class="mt-4 border-t border-line">
+            {stats.topSongs.slice(0, 10).map((song: any, index: number) => (
+              <li class="border-b border-line py-2.5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="flex items-baseline gap-3">
+                    <span class="w-6 font-mono text-xs text-muted">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span class="text-sm">
+                      {song.name.split(' — ').pop()} <span class="text-muted">— {song.artist}</span>
+                    </span>
+                  </span>
+                  <span class="shrink-0 font-mono text-xs text-muted">{song.plays}×</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-3">
+            {stats.topSongs.slice(0, 3).map((song: any) => (
+              <div class="embed-card">
+                <p class="embed-label">{song.artist}</p>
+                <p class="embed-title">{song.name}</p>
+                <PlayableEmbed title={`${song.artist} ${song.name}`} />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="mt-16">
+          <h2 class="eyebrow">When I listen</h2>
+          <div class="mt-4">
+            <Chart
+              variant="bars"
+              data={stats.byHour.map((value: number, hour: number) => ({
+                label: hour % 3 === 0 ? String(hour).padStart(2, '0') : '',
+                value,
+              }))}
+              caption="Plays by hour of day (local time)."
+            />
+          </div>
+          <div class="mt-8">
+            <Chart
+              variant="bars"
+              data={stats.byWeekday.map((value: number, index: number) => ({ label: weekday[index], value }))}
+              caption="Plays by weekday."
+            />
+          </div>
+        </section>
+
+        <section class="mt-16">
+          <h2 class="eyebrow">Across years</h2>
+          <div class="mt-4">
+            <Chart
+              variant="line"
+              data={stats.byYear.map((year: any) => ({ label: year.year, value: year.plays }))}
+              caption="Songs played per year."
+            />
+          </div>
+          <table class="mt-6 w-full border-t border-line text-sm">
+            <thead>
+              <tr class="font-mono text-xs text-muted">
+                <th scope="col" class="py-2 text-left font-normal">year</th>
+                <th scope="col" class="py-2 text-right font-normal">plays</th>
+                <th scope="col" class="py-2 text-right font-normal">songs</th>
+                <th scope="col" class="py-2 text-right font-normal">artists</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stats.byYear.map((year: any) => (
+                <tr class="border-b border-line">
+                  <td class="py-2 font-mono">{year.year}</td>
+                  <td class="py-2 text-right">{year.plays.toLocaleString('en-US')}</td>
+                  <td class="py-2 text-right">{year.songs}</td>
+                  <td class="py-2 text-right">{year.artists}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="mt-6 max-w-xl text-sm text-muted">
+            Intent splits into {stats.byIntent.map((i: any) => `${i.intent} ${i.share}%`).join(', ')} —
+            inferred from time of day and whether the same artist kept playing, not from
+            anything the service reports.
+          </p>
+        </section>
+
+        <footer class="mt-16 border-t border-line pt-4 font-mono text-xs text-muted">
+          <p>
+            Computed {stats.generatedAt.slice(0, 10)} from a local SQLite copy of my export.
+            No listening data is sent anywhere; this page is a static snapshot.
+          </p>
+        </footer>
+      </div>
+    )}
+
+    {empty && (
+      <div class="prose-body mt-8 max-w-xl text-sm text-muted">
+        <p>No listening data yet. Drop an export into <code>data/</code> and run:</p>
+        <pre class="mt-2 overflow-x-auto rounded-md border border-line p-3 font-mono text-xs">npm run import:listening -- data/export.csv{'\n'}npm run data</pre>
+        <p>
+          The page explains itself (weights, intent inference, what is and is not published)
+          and stays in the nav until there is real data behind it.
+        </p>
+      </div>
+    )}
+  </article>
+</Base>

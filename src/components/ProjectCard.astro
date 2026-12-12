@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  href: string;
+  year: number;
+  stack: string[];
+  status: 'live' | 'wip' | 'archived';
+}
+
+const { title, summary, href, year, stack, status } = Astro.props;
+
+const statusLabel = { live: 'live', wip: 'in progress', archived: 'archived' }[status];
+---
+<article class="group relative border-t border-line py-7 first:border-t-0">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h3 class="text-lg font-semibold tracking-tight">
+      <a href={href} class="hover:text-accent">
+        {title}
+      </a>
+    </h3>
+    <p class="font-mono text-xs text-muted">
+      {year} · {statusLabel}
+    </p>
+  </div>
+
+  <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{summary}</p>
+
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {stack.map((tech) => (
+      <li class="rounded-full border border-line px-2.5 py-0.5 font-mono text-[0.6875rem] text-muted">
+        {tech}
+      </li>
+    ))}
+  </ul>
+</article>

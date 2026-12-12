@@ -1,0 +1,27 @@
+{
+  "_comment": "Reference list only - servers are added in the app UI (MCP settings). Remote servers use OAuth; no API keys in this file.",
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "auth": "oauth",
+      "_note": "GitHub's hosted MCP server. Scope access to only the repos you want the agent to touch."
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "auth": "oauth"
+    },
+    "vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com",
+      "auth": "oauth"
+    },
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?read_only=true",
+      "auth": "oauth",
+      "_note": "Add &project_ref=<ref> once the project exists; drop read_only=true only when you want migrations applied."
+    }
+  }
+}
