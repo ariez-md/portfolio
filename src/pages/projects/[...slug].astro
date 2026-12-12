@@ -24,8 +24,6 @@ export async function getStaticPaths() {
 
 const { kind, entry } = Astro.props;
 const weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const formatDuration = (seconds: number) =>
-  seconds >= 3600 ? `${Math.round(seconds / 360) / 10}h` : `${Math.round(seconds / 60)}m`;
 
 let title = '';
 let summary = '';
@@ -118,12 +116,11 @@ const empty = kind === 'stats' && !stats.totals;
           ))}
         </dl>
         <p class="mt-3 font-mono text-xs text-muted">
-          {stats.totals.firstPlay.slice(0, 10)} → {stats.totals.lastPlay.slice(0, 10)} · median gap between
-          plays {formatDuration(stats.medianGapSeconds)}
+          {stats.totals.firstPlay.slice(0, 10)} → {stats.totals.lastPlay.slice(0, 10)}
         </p>
 
         <section class="mt-16">
-          <h2 class="eyebrow">Artists, by intent</h2>
+          <h2 class="eyebrow">Artists, by replay</h2>
           <ol class="mt-4 border-t border-line">
             {stats.topArtists.map((artist: any, index: number) => (
               <li class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">

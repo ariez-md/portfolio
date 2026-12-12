@@ -1,7 +1,226 @@
 [
   {
     "id": "listening",
-    "generatedAt": "2026-12-12T12:27:35.294Z",
-    "empty": true
+    "generatedAt": "2026-12-12",
+    "totals": {
+      "plays": 42522,
+      "hours": 2480.5,
+      "songs": 3056,
+      "artists": 995,
+      "firstPlay": "2024-11-26T02:24:37",
+      "lastPlay": "2026-12-12T07:44:19"
+    },
+    "topArtists": [
+      {
+        "name": "Travis Scott",
+        "plays": 13824,
+        "hours": 669.8
+      },
+      {
+        "name": "Metro Boomin",
+        "plays": 3531,
+        "hours": 206
+      },
+      {
+        "name": "A$AP Rocky",
+        "plays": 1619,
+        "hours": 94.4
+      },
+      {
+        "name": "Drake",
+        "plays": 845,
+        "hours": 49.3
+      },
+      {
+        "name": "Don Toliver",
+        "plays": 1531,
+        "hours": 89.3
+      },
+      {
+        "name": "Kendrick Lamar",
+        "plays": 571,
+        "hours": 33.3
+      },
+      {
+        "name": "Kanye West",
+        "plays": 408,
+        "hours": 23.8
+      },
+      {
+        "name": "Future",
+        "plays": 673,
+        "hours": 39.3
+      },
+      {
+        "name": "Bryson Tiller",
+        "plays": 519,
+        "hours": 30.3
+      },
+      {
+        "name": "The Weeknd",
+        "plays": 666,
+        "hours": 38.9
+      },
+      {
+        "name": "Rihanna",
+        "plays": 246,
+        "hours": 14.4
+      },
+      {
+        "name": "Post Malone",
+        "plays": 262,
+        "hours": 15.3
+      }
+    ],
+    "topSongs": [
+      {
+        "name": "90210 (feat. Kacy Hill)",
+        "artist": "Travis Scott",
+        "plays": 790
+      },
+      {
+        "name": "STARGAZING",
+        "artist": "Travis Scott",
+        "plays": 896
+      },
+      {
+        "name": "Trance (with Travis Scott & Young Thug)",
+        "artist": "Metro Boomin",
+        "plays": 2030
+      },
+      {
+        "name": "Don't Play (feat. the 1975 & Big Sean)",
+        "artist": "Travis Scott",
+        "plays": 384
+      },
+      {
+        "name": "Drugs You Should Try It",
+        "artist": "Travis Scott",
+        "plays": 355
+      },
+      {
+        "name": "Sloppy Toppy (Feat. Migos & PeeWee Longway)",
+        "artist": "Travis Scott",
+        "plays": 216
+      },
+      {
+        "name": "MY EYES",
+        "artist": "Travis Scott",
+        "plays": 583
+      },
+      {
+        "name": "MELTDOWN (feat. Drake)",
+        "artist": "Travis Scott",
+        "plays": 318
+      },
+      {
+        "name": "Don't",
+        "artist": "Bryson Tiller",
+        "plays": 447
+      },
+      {
+        "name": "Maria I'm Drunk (feat. Justin Bieber & Young Thug)",
+        "artist": "Travis Scott",
+        "plays": 373
+      },
+      {
+        "name": "Outro",
+        "artist": "M83",
+        "plays": 3
+      },
+      {
+        "name": "Crimewave",
+        "artist": "Crystal Castles",
+        "plays": 3
+      },
+      {
+        "name": "In This Shirt",
+        "artist": "The Irrepressibles",
+        "plays": 3
+      },
+      {
+        "name": "Go Easy",
+        "artist": "Dua Lipa",
+        "plays": 3
+      },
+      {
+        "name": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+        "artist": "Justice",
+        "plays": 3
+      }
+    ],
+    "byYear": [
+      {
+        "year": "2024",
+        "plays": 4770,
+        "songs": 648,
+        "artists": 162
+      },
+      {
+        "year": "2025",
+        "plays": 21024,
+        "songs": 1330,
+        "artists": 400
+      },
+      {
+        "year": "2026",
+        "plays": 16728,
+        "songs": 2099,
+        "artists": 781
+      }
+    ],
+    "byHour": [
+      2350,
+      2560,
+      2287,
+      1925,
+      1818,
+      1959,
+      2102,
+      2018,
+      1679,
+      2160,
+      2375,
+      1893,
+      2231,
+      2598,
+      2174,
+      1782,
+      1104,
+      698,
+      438,
+      349,
+      891,
+      1384,
+      1794,
+      1953
+    ],
+    "byWeekday": [
+      5763,
+      5927,
+      5673,
+      6420,
+      6099,
+      6263,
+      6377
+    ],
+    "byIntent": [
+      {
+        "intent": "active",
+        "plays": 15948,
+        "share": 37.5
+      },
+      {
+        "intent": "focus",
+        "plays": 13610,
+        "share": 32
+      },
+      {
+        "intent": "background",
+        "plays": 12964,
+        "share": 30.5
+      }
+    ],
+    "medianGapSeconds": 229
   }
 ]

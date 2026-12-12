@@ -10,6 +10,16 @@ const dbPath = resolve('data/listening.db');
 const outPath = resolve('src/content/listening/stats.json');
 mkdirSync(resolve('src/content/listening'), { recursive: true });
 
+/* Last.fm keeps whatever the scrobbler sent. Same artist, two spellings, and the
+   weighted rank punishes it: Travi$ Scott and Travis Scott each look half as
+   loyal as they are. Fold the obvious ones before ranking. */
+const ARTIST_ALIASES: Record<string, string> = {
+  'Travi$ Scott': 'Travis Scott',
+  'A$AP Rocky': 'A$AP Rocky',
+  'ASAP Rocky': 'A$AP Rocky',
+};
+const canonicalArtist = (artist: string) => ARTIST_ALIASES[artist] ?? artist;
+
 const round = (value: number, places = 1) => Math.round(value * 10 ** places) / 10 ** places;
 
 if (!existsSync(dbPath)) {
@@ -17,12 +27,15 @@ if (!existsSync(dbPath)) {
   process.exit(1);
 }
 
-const plays = loadPlays(dbPath);
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const MIN_ARTIST_PLAYS = 50;
+
+const plays = loadPlays(dbPath).map((play) => ({ ...play, artist: canonicalArtist(play.artist) }));
 if (!plays.length) {
   console.warn('data/listening.db has no plays yet - writing an empty stats file.');
   writeFileSync(
     outPath,
-    JSON.stringify([{ id: 'listening', generatedAt: new Date().toISOString(), empty: true }], null, 2) + '\n',
+    JSON.stringify([{ id: 'listening', generatedAt: BUILD_DATE, empty: true }], null, 2) + '\n',
   );
   process.exit(0);
 }
@@ -50,7 +63,9 @@ const byYear = habits.byYear.map(([year, count]) => ({
 
 const stats = {
   id: 'listening',
-  generatedAt: new Date().toISOString(),
+  /* Date only. A full timestamp made the file change on every build, so the
+     committed stats churned in git for no reason. */
+  generatedAt: BUILD_DATE,
   totals: {
     plays: plays.length,
     hours: round(totalMs / 3_600_000, 1),
@@ -61,13 +76,18 @@ const stats = {
   },
   /* `plays` is the raw count people expect. Ordering uses the weighted score,
      which is why this list disagrees with "most streamed" lists. */
-  topArtists: artistRanks.slice(0, 12).map((entry) => ({
+  /* Weighting is for comparing heavy hitters. Four plays against twelve
+     thousand is not an interesting comparison, so the list needs a floor. */
+  topArtists: artistRanks
+    .filter((entry) => entry.plays >= MIN_ARTIST_PLAYS)
+    .slice(0, 12)
+    .map((entry) => ({
     name: entry.item.artist,
     plays: entry.plays,
     hours: round((artistMs.get(entry.item.artist) ?? 0) / 3_600_000, 1),
   })),
   topSongs: songRanks.slice(0, 15).map((entry) => ({
-    name: entry.item.song,
+    name: entry.item.song.split(' — ').pop() ?? entry.item.song,
     artist: entry.item.artist,
     plays: entry.plays,
   })),
