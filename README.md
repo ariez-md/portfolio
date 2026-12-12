@@ -43,15 +43,20 @@ ones the algorithm queued.
 How it works — everything is local, and the deployed site is static:
 
 ```sh
-npm run import:lastfm -- <lastfm-username>                # scrobbles via API (LASTFM_API_KEY in .env)
-npm run import:listening -- path/to/export.csv [source]   # or a CSV/JSON export; both de-duplicate
-npm run data                                              # db -> src/content/listening/stats.json
+npm run import:listening -- path/to/scrobbles.csv [source]   # repeatable, de-duplicates
+npm run data                                                # db -> stats.json
 ```
 
-**Last.fm calls are resumable and idempotent.** Scrobbles carry no duration, so track
-length is looked up per album (cached, ~2 API calls per album) and falls back to a 3:30
-estimate when unknown. Hours on the page are therefore approximate — the credits say so.
-Running `npm run import:lastfm` again tomorrow only fetches and inserts what is missing.
+Last.fm has no export button, and its API requires an API account. Export the scrobbles
+with a browser tool that already holds an API key ([lastfm.ghan.nl/export](https://lastfm.ghan.nl/export),
+[depth.fm](https://depth.fm/guides/lastfm-scrobbles)) or a CLI like `lastscrape`, then import
+the file. In Last.fm's privacy settings, "Hide recent listening information" must be off
+for the export to see your history.
+
+The importer understands the usual column names (`artist`, `album`, `track`, `uts`,
+`ms_played`, `track_ms`, …), so exports can be dropped in unedited. **Scrobbles carry no
+duration**, so a row without one counts as a full listen at a 3:30 estimate; hours on the
+page are approximate and the credits say so. Re-importing the same file adds nothing.
 
 `npm run dev` and `npm run build` run `npm run data` first, so a fresh export is always
 reflected. Nothing is fetched at runtime — first-party analytics in spirit.
