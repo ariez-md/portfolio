@@ -44,7 +44,7 @@ if (kind === 'project') {
 
 const empty = kind === 'stats' && !stats.totals;
 ---
-<Base title={`${title} — Ariez Dayson`} description={summary}>
+<Base title={`${title} - Ariez Dayson`} description={summary}>
   <article class="pt-10">
     <a href="/projects" class="font-mono text-xs text-muted hover:text-accent">← projects</a>
 
@@ -98,7 +98,7 @@ const empty = kind === 'stats' && !stats.totals;
       <div class="mt-8">
         <p class="prose-body text-sm text-muted">
           Most-streamed lists are wrong. They count shuffle drift, background playlists and
-          whatever the algorithm queued. This ranks by <em>intent</em> — replays, deliberate
+          whatever the algorithm queued. This ranks by <em>intent</em> - replays, deliberate
           choice, recency. The weights live in <code>src/lib/stats.ts</code>.
         </p>
 
@@ -141,7 +141,7 @@ const empty = kind === 'stats' && !stats.totals;
         <section class="mt-16">
           <h2 class="eyebrow">Tracks I went back to</h2>
           <p class="mt-2 max-w-xl text-sm text-muted">
-            Ranked, not counted — a track played eleven times on purpose beats one played
+            Ranked, not counted - a track played eleven times on purpose beats one played
             forty times as background.
           </p>
           <ol class="mt-4 border-t border-line">
@@ -153,7 +153,7 @@ const empty = kind === 'stats' && !stats.totals;
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span class="text-sm">
-                      {song.name.split(' — ').pop()} <span class="text-muted">— {song.artist}</span>
+                      {song.name.split(' - ').pop()} <span class="text-muted">- {song.artist}</span>
                     </span>
                   </span>
                   <span class="shrink-0 font-mono text-xs text-muted">{song.plays}×</span>
@@ -224,7 +224,7 @@ const empty = kind === 'stats' && !stats.totals;
             </tbody>
           </table>
           <p class="mt-6 max-w-xl text-sm text-muted">
-            Intent splits into {stats.byIntent.map((i: any) => `${i.intent} ${i.share}%`).join(', ')} —
+            Intent splits into {stats.byIntent.map((i: any) => `${i.intent} ${i.share}%`).join(', ')} -
             inferred from time of day and whether the same artist kept playing, not from
             anything the service reports.
           </p>

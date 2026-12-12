@@ -15,7 +15,7 @@ Dev server in the background: `npx astro dev --background`, then `npx astro dev 
 
 ## Add a project
 
-Create `src/content/projects/<slug>.md` — it becomes a card on the home page
+Create `src/content/projects/<slug>.md` - it becomes a card on the home page
 (if `featured: true`), an entry on `/projects`, and a page at `/projects/<slug>`.
 
 ```yaml
@@ -52,19 +52,19 @@ duration**, so a row without one counts as a full listen at a 3:30 estimate; hou
 page are approximate and the credits say so. Re-importing the same file adds nothing.
 
 `npm run dev` and `npm run build` run `npm run data` first, so a fresh export is always
-reflected. Nothing is fetched at runtime — first-party analytics in spirit.
+reflected. Nothing is fetched at runtime.
 
-### The idea worth defending
+### The idea
 
 Most-streamed is wrong. It mixes background playlists, shuffle drift and whatever
 autoplayed. A track you deliberately restarted eleven times matters more than one that
 played forty times in a row while you worked. So ranking is:
 
-- **replays per listen** — same track again on the same day, capped so a single loop
+- **replays per listen** - same track again on the same day, capped so a single loop
   does not dominate;
-- **volume, sub-linearly** — obsessive weeks should not bury taste;
-- **recency** — recent years weigh more, old favourites never hit zero;
-- **intent** — inferred from the hour of day and whether the same artist kept playing
+- **volume, sub-linearly** - obsessive weeks should not bury taste;
+- **recency** - recent years weigh more, old favourites never hit zero;
+- **intent** - inferred from the hour of day and whether the same artist kept playing
   (nobody chooses a 3am shuffle run).
 
 Weights live in one object at the top of `src/lib/stats.ts`. Changing them is the point;
@@ -103,4 +103,4 @@ media queries and no state to desync.
 - Replace `arz.`, the headline, and `your-handle` / `you@example.com` placeholders
 - Delete or rewrite `src/content/projects/example-project.md`
 - `git check-ignore data/listening.db` should print the path (the DB stays local)
-- `npx vercel` to deploy — the framework preset is auto-detected
+- `npx vercel` to deploy - the framework preset is auto-detected

@@ -1,29 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="About — Ariez Dayson" description="Who I am and how I work.">
+<Base title="About - Ariez Dayson" description="Who I am and how I work.">
   <section class="pt-10">
     <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">About</h1>
   </section>
 
-  <section class="prose-body mt-8">
+  <section class="mt-8 max-w-2xl text-muted">
     <p>
-      I'm Ariez, a developer building things in public. I like problems with a visible
-      finish line: a URL that loads, a number that moves, a person who stops using a
-      spreadsheet.
+      I'm Ariez, a developer building things in public. I like problems with a
+      visible finish line: a URL that loads, a number that moves, a person who
+      stops using a spreadsheet.
     </p>
+  </section>
 
-    <h2>How I work</h2>
-    <ul>
+  <section class="mt-8 max-w-2xl">
+    <h2 class="text-lg font-semibold">How I work</h2>
+    <ul class="mt-2 list-disc pl-5 text-muted">
       <li>Ship the smallest thing that answers the question, then measure.</li>
       <li>Boring technology by default; spend the novelty budget on one thing.</li>
-      <li>Write the README before the feature — it exposes fuzzy thinking fast.</li>
+      <li>Write the README before the feature.</li>
     </ul>
+  </section>
 
-    <h2>Elsewhere</h2>
-    <ul>
+  <section class="mt-8 max-w-2xl">
+    <h2 class="text-lg font-semibold">Elsewhere</h2>
+    <ul class="mt-2 list-disc pl-5">
       <li><a href="https://github.com/ariez-md" rel="me">GitHub</a></li>
-      <li><a href="mailto:ariez.dayson10@gmail.com">ariez.dayson10@gmail.com</a></li>
+      <li><a href="mailto:ariez.dayson10@gmail.com">Email</a></li>
     </ul>
   </section>
 </Base>
