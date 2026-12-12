@@ -40,18 +40,11 @@ A data project on top of the same site. It answers questions about my own listen
 history that the services cannot: **which artists I actually chose**, rather than which
 ones the algorithm queued.
 
-How it works — everything is local, and the deployed site is static:
-
-```sh
-npm run import:listening -- path/to/scrobbles.csv [source]   # repeatable, de-duplicates
-npm run data                                                # db -> stats.json
-```
-
-Last.fm has no export button, and its API requires an API account. Export the scrobbles
-with a browser tool that already holds an API key ([lastfm.ghan.nl/export](https://lastfm.ghan.nl/export),
-[depth.fm](https://depth.fm/guides/lastfm-scrobbles)) or a CLI like `lastscrape`, then import
-the file. In Last.fm's privacy settings, "Hide recent listening information" must be off
-for the export to see your history.
+Last.fm has no export button, and its API account requires a paid subscription.
+Export the scrobbles with a browser tool ([lastfm.ghan.nl/export](https://lastfm.ghan.nl/export),
+[depth.fm](https://depth.fm/guides/lastfm-scrobbles)) or a CLI, then import the file. In Last.fm's
+privacy settings, "Hide recent listening information" must be off for the export to see your
+history.
 
 The importer understands the usual column names (`artist`, `album`, `track`, `uts`,
 `ms_played`, `track_ms`, …), so exports can be dropped in unedited. **Scrobbles carry no
