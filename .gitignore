@@ -28,3 +28,4 @@ data/exports/
 
 # jetbrains setting folder
 .idea/
+.vercel
