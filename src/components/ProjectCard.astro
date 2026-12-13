@@ -12,7 +12,7 @@ const { title, summary, href, year, stack, status } = Astro.props;
 
 const statusLabel = { live: 'live', wip: 'in progress', archived: 'archived' }[status];
 ---
-<article class="group relative border-t border-line py-7 first:border-t-0">
+<article class="group relative border-t border-line py-7 first:border-t-0 pixel-border">
   <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
     <h3 class="text-lg font-semibold tracking-tight">
       <a href={href} class="hover:text-accent">
