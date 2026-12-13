@@ -8,25 +8,24 @@ const projects = (await getCollection('projects', ({ data }) => data.featured)).
 );
 
 const links = [
-  { label: 'GitHub', href: 'https://github.com/your-handle' },
-  { label: 'Email', href: 'mailto:you@example.com' },
+  { label: 'GitHub', href: 'https://github.com/ariez-md' },
+  { label: 'Email', href: 'mailto:ariez.dayson10@gmail.com' },
 ];
 ---
 <Base>
   <section class="pt-10 pb-4 sm:pt-16">
     <h1
-      class="max-w-3xl text-balance font-semibold tracking-[-0.03em]"
+      class="measure-wide text-balance font-semibold tracking-[-0.03em]"
       style="font-size: clamp(2.1rem, 1.35rem + 3.6vw, 4rem); line-height: 1.06;"
     >
-      <!-- TODO: your name + a claim you can defend in an interview -->
-      I build small, sharp web apps
+      I build small web tools
       {' '}
-      <span class="text-muted">and write down what broke.</span>
+      <span class="text-muted">and show the work behind them.</span>
     </h1>
 
-    <p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
-      TypeScript, Postgres, and too much curiosity about caching. Below are things I
-      actually shipped, along with the decisions I'd defend and the ones I'd redo.
+    <p class="measure hero-lede text-base leading-relaxed text-muted">
+      Software you can open in a browser and poke at, plus the reasoning that goes into
+      it — what I measured, what I got wrong, what I'd change.
     </p>
 
     <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm">
@@ -52,7 +51,8 @@ const links = [
       {projects.length === 0 && (
         <p class="py-6 text-sm text-muted">
           No featured projects yet — add a Markdown file in
-          <code class="font-mono">src/content/projects/</code>.
+          <code class="font-mono">src/content/projects/</code> and set
+          <code class="font-mono">featured: true</code>.
         </p>
       )}
       {projects.map((project) => (
@@ -70,14 +70,5 @@ const links = [
     <a href="/projects" class="mt-6 inline-block font-mono text-sm text-accent hover:underline">
       all projects →
     </a>
-  </section>
-
-  <section aria-labelledby="now" class="mt-20">
-    <h2 id="now" class="font-mono text-xs uppercase tracking-[0.18em] text-muted">Now</h2>
-    <p class="mt-4 text-sm leading-relaxed">
-      <!-- Keep this honest and short; update it monthly or delete it. -->
-      Learning Rust by rewriting a CLI I already have in Node. Reading
-      <em>Designing Data-Intensive Applications</em> far too slowly.
-    </p>
   </section>
 </Base>
