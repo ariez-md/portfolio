@@ -21,7 +21,6 @@ const projects = (await getCollection('projects')).sort(
       <ProjectCard
         title={project.data.title}
         summary={project.data.summary}
-        href={`/projects/${project.id}`}
         year={project.data.year}
         stack={project.data.stack}
         status={project.data.status}

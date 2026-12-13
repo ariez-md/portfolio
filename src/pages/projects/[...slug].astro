@@ -9,15 +9,12 @@ export async function getStaticPaths() {
   const stats = await getCollection('stats');
 
   return [
-    /* Feature pages: a data file rendered by a hand-written template. */
+    /* Feature pages: a data file rendered by a hand-written template.
+       Project write-ups are intentionally not routed - the portfolio is a
+       showcase, not a write-up archive. */
     ...stats.map((entry) => ({
       params: { slug: entry.id },
       props: { kind: 'stats', entry },
-    })),
-    /* Project write-ups: Markdown rendered through the shared layout. */
-    ...projects.map((entry) => ({
-      params: { slug: entry.id },
-      props: { kind: 'project', entry },
     })),
   ];
 }

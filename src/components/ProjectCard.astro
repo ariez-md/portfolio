@@ -2,7 +2,8 @@
 interface Props {
   title: string;
   summary: string;
-  href: string;
+  /** When set, the title links to the project page. Omit for showcase cards. */
+  href?: string;
   year: number;
   stack: string[];
   status: 'live' | 'wip' | 'archived';
@@ -15,9 +16,11 @@ const statusLabel = { live: 'live', wip: 'in progress', archived: 'archived' }[s
 <article class="group relative border-t border-line py-7 first:border-t-0 pixel-border">
   <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
     <h3 class="text-lg font-semibold tracking-tight">
-      <a href={href} class="hover:text-accent">
-        {title}
-      </a>
+      {href ? (
+        <a href={href} class="hover:text-accent">{title}</a>
+      ) : (
+        <span>{title}</span>
+      )}
     </h3>
     <p class="font-mono text-xs text-muted">
       {year} · {statusLabel}
