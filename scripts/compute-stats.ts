@@ -22,12 +22,13 @@ const canonicalArtist = (artist: string) => ARTIST_ALIASES[artist] ?? artist;
 
 const round = (value: number, places = 1) => Math.round(value * 10 ** places) / 10 ** places;
 
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
 if (!existsSync(dbPath)) {
-  console.error(`Missing ${dbPath}. Run \`npm run import:listening -- <export>\` first.`);
-  process.exit(1);
+  console.warn(`Missing ${dbPath} - keeping existing stats.json.`);
+  process.exit(0);
 }
 
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const MIN_ARTIST_PLAYS = 50;
 
 const plays = loadPlays(dbPath).map((play) => ({ ...play, artist: canonicalArtist(play.artist) }));
