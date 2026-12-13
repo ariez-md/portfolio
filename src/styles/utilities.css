@@ -13,6 +13,18 @@
   color: var(--color-muted);
 }
 
+.measure {
+  max-width: 62ch;
+}
+
+.hero-lede {
+  margin-top: 1.75rem;
+}
+
+.measure-wide {
+  max-width: 24ch;
+}
+
 .page-title {
   font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem);
   font-weight: 600;
