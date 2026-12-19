@@ -1,7 +1,9 @@
 import { defineCollection, z } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 
-/* One Markdown file per project = one page + one card on the home page. */
+/* One Markdown file per project = one card on the home page and /projects.
+   `href` points at a showcase page inside this site (e.g. the listening
+   feature), `demo` at the deployed app, `repo` at the source. */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -12,6 +14,7 @@ const projects = defineCollection({
     status: z.enum(['live', 'wip', 'archived']).default('wip'),
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
+    href: z.string().startsWith('/').optional(),
     featured: z.boolean().default(false),
     order: z.number().default(0),
   }),

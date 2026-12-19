@@ -22,14 +22,18 @@ const barWidth = (width - gap * (data.length - 1)) / Math.max(1, data.length);
 const points = data
   .map((point, index) => `${(index * step).toFixed(1)},${(height - (point.value / max) * height).toFixed(1)}`)
   .join(' ');
+
+const descriptionId = 'chart-desc';
+const summary = data.map((point) => `${point.label}: ${point.value}`).join(', ');
 ---
 <figure class="chart-figure">
   <svg
     viewBox={`0 0 ${width} ${height + 20}`}
     role="img"
-    aria-label={data.map((point) => `${point.label}: ${point.value}`).join(', ')}
+    aria-label={summary}
     class="chart"
   >
+    <desc id={descriptionId}>{summary}</desc>
     {variant === 'bars'
       ? data.map((point, index) => {
           const barHeight = (point.value / max) * height;

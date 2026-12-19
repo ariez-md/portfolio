@@ -1,102 +1,43 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Chart from '../../components/ChartMarkup.astro';
 import PlayableEmbed from '../../components/PlayableEmbed';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
   const stats = await getCollection('stats');
 
-  return [
-    /* Feature pages: a data file rendered by a hand-written template.
-       Project write-ups are intentionally not routed - the portfolio is a
-       showcase, not a write-up archive. */
-    ...stats.map((entry) => ({
-      params: { slug: entry.id },
-      props: { kind: 'stats', entry },
-    })),
-  ];
+  return stats.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
 }
 
-const { kind, entry } = Astro.props;
+const { entry } = Astro.props;
 const weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-let title = '';
-let summary = '';
-let stats: any = null;
-let Content: any = null;
-let data: any = null;
-
-if (kind === 'project') {
-  ({ Content } = await render(entry));
-  data = entry.data;
-  title = data.title;
-  summary = data.summary;
-} else {
-  stats = entry.data;
-  title = 'Listening, weighted';
-  summary = 'What I actually listen to, ranked by intent instead of stream count.';
-}
-
-const empty = kind === 'stats' && !stats.totals;
+const stats: any = entry.data;
+const title = 'Listening, weighted';
+const summary = 'What I actually listen to, ranked by intent instead of stream count.';
+const empty = !stats.totals;
 ---
 <Base title={`${title} - Ariez Dayson`} description={summary}>
-  <article class="pt-10">
-    <a href="/projects" class="font-mono text-xs text-muted hover:text-accent">← projects</a>
+  <article class="pt-8">
+    <a href="/projects" class="label link">← projects</a>
 
-    <h1
-      class="mt-6 text-balance font-semibold tracking-[-0.02em]"
-      style="font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem); line-height: 1.1;"
-    >
-      {title}
-    </h1>
+    <h1 class="page-title mt-5">{title}</h1>
 
-    <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">{summary}</p>
+    <p class="measure mt-4 text-muted">{summary}</p>
 
-    {kind === 'project' && (
-      <dl class="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-y border-line py-4 font-mono text-xs">
-        <div class="flex gap-2">
-          <dt class="text-muted">year</dt>
-          <dd>{data.year}</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="text-muted">status</dt>
-          <dd>{data.status}</dd>
-        </div>
-        {data.stack.length > 0 && (
-          <div class="flex gap-2">
-            <dt class="text-muted">stack</dt>
-            <dd>{data.stack.join(', ')}</dd>
-          </div>
-        )}
-        {data.repo && (
-          <div class="flex gap-2">
-            <dt class="text-muted">code</dt>
-            <dd><a href={data.repo} class="underline decoration-line hover:text-accent">repository</a></dd>
-          </div>
-        )}
-        {data.demo && (
-          <div class="flex gap-2">
-            <dt class="text-muted">demo</dt>
-            <dd><a href={data.demo} class="underline decoration-line hover:text-accent">live</a></dd>
-          </div>
-        )}
-      </dl>
-    )}
-
-    {Content && (
-      <div class="prose-body mt-10 pb-4">
-        <Content />
-      </div>
-    )}
-
-    {kind === 'stats' && !empty && (
+    {!empty && (
       <div class="mt-8">
-        <p class="prose-body text-sm text-muted">
+        <p class="measure text-sm text-muted">
           Most-streamed lists are wrong. They count shuffle drift, background playlists and
           whatever the algorithm queued. This ranks by <em>intent</em> - replays, deliberate
-          choice, recency. The weights live in <code>src/lib/stats.ts</code>.
+          choice, recency. The weights live in <code>src/lib/stats.ts</code>, and the
+          intent split is inferred from time of day and whether the same artist kept
+          playing. Nothing here is exported; the page is a static snapshot of a local
+          SQLite copy of my export.
         </p>
 
         <dl class="mt-8 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4">
@@ -107,7 +48,7 @@ const empty = kind === 'stats' && !stats.totals;
             { label: 'artists', value: stats.totals.artists },
           ].map((cell) => (
             <div class="bg-canvas px-4 py-5">
-              <dt class="eyebrow">{cell.label}</dt>
+              <dt class="label">{cell.label}</dt>
               <dd class="mt-1 font-mono text-2xl tracking-tight">{cell.value.toLocaleString('en-US')}</dd>
             </div>
           ))}
@@ -117,7 +58,7 @@ const empty = kind === 'stats' && !stats.totals;
         </p>
 
         <section class="mt-16">
-          <h2 class="eyebrow">Artists, by replay</h2>
+          <h2 class="label">Artists, by replay</h2>
           <ol class="mt-4 border-t border-line">
             {stats.topArtists.map((artist: any, index: number) => (
               <li class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
@@ -136,7 +77,7 @@ const empty = kind === 'stats' && !stats.totals;
         </section>
 
         <section class="mt-16">
-          <h2 class="eyebrow">Tracks I went back to</h2>
+          <h2 class="label">Tracks I went back to</h2>
           <p class="mt-2 max-w-xl text-sm text-muted">
             Ranked, not counted - a track played eleven times on purpose beats one played
             forty times as background.
@@ -171,7 +112,7 @@ const empty = kind === 'stats' && !stats.totals;
         </section>
 
         <section class="mt-16">
-          <h2 class="eyebrow">When I listen</h2>
+          <h2 class="label">When I listen</h2>
           <div class="mt-4">
             <Chart
               variant="bars"
@@ -192,7 +133,7 @@ const empty = kind === 'stats' && !stats.totals;
         </section>
 
         <section class="mt-16">
-          <h2 class="eyebrow">Across years</h2>
+          <h2 class="label">Across years</h2>
           <div class="mt-4">
             <Chart
               variant="line"

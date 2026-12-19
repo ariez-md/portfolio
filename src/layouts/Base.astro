@@ -28,9 +28,11 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-    <!-- Declared before paint so the browser does not flash the wrong theme. -->
-    <meta name="color-scheme" content="light dark" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -56,20 +58,18 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     </a>
 
     <div class="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-6 sm:px-10">
-      <header class="flex items-center justify-between gap-6 py-8">
-        <a href="/" class="font-mono text-sm tracking-tight text-ink hover:text-accent">
-          ariez<span class="text-accent">.</span>
+      <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6">
+        <a href="/" class="group flex items-center gap-2 text-ink">
+          <span class="pixel-heading text-tide">ariez</span>
+          <span class="inline-block h-2 w-2 animate-pulse bg-accent" aria-hidden="true"></span>
+          <span class="sr-only">home</span>
         </a>
         <nav aria-label="Primary">
-          <ul class="flex items-center gap-5 font-mono text-sm text-muted">
-            <li><a href="/projects" class="hover:text-ink">projects</a></li>
-            <li><a href="/about" class="hover:text-ink">about</a></li>
-            <li>
-              <a href={github} rel="me" class="hover:text-ink">github</a>
-            </li>
-            <li>
-              <a href={`mailto:${email}`} class="hover:text-ink">email</a>
-            </li>
+          <ul class="flex items-center gap-x-5 gap-y-1">
+            <li><a href="/projects" class="link label">projects</a></li>
+            <li><a href="/about" class="link label">about</a></li>
+            <li><a href={github} rel="me" class="link label">github</a></li>
+            <li><a href={`mailto:${email}`} class="link label">email</a></li>
           </ul>
         </nav>
       </header>
@@ -78,8 +78,9 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
         <slot />
       </main>
 
-      <footer class="mt-24 border-t border-line py-8 font-mono text-xs text-muted">
-        <p>© {year} Ariez Dayson. Built with Astro, Tailwind, and no tracking.</p>
+      <footer class="mt-20 flex flex-wrap items-center justify-between gap-3 border-t-2 border-line py-5">
+        <p class="label">© {year} Ariez Dayson</p>
+        <a href={github} rel="me" class="label link">source</a>
       </footer>
     </div>
   </body>

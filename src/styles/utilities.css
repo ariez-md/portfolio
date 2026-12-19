@@ -9,33 +9,46 @@
 .chart-caption {
   margin-top: 0.5rem;
   font-size: 0.75rem;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--color-muted);
 }
 
 .measure {
-  max-width: 62ch;
+  max-width: 64ch;
 }
 
 .hero-lede {
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
 }
 
 .measure-wide {
-  max-width: 24ch;
+  max-width: 30ch;
 }
 
-.page-title {
-  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+/* Headings live in global.css; these stay here for the data page. */
+.prose-list {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.85rem;
+  max-width: 64ch;
+  list-style: none;
+  padding: 0;
+}
+
+.prose-list li {
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-line);
+}
+
+.prose-list strong {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 .embed-card {
   border: 1px solid var(--color-line);
-  border-radius: 0.5rem;
   padding: 1rem;
+  background: var(--color-panel);
 }
 
 .embed-label {

@@ -6,52 +6,26 @@ import ProjectCard from '../components/ProjectCard.astro';
 const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(
   (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
 );
-
-const links = [
-  { label: 'GitHub', href: 'https://github.com/ariez-md' },
-  { label: 'Email', href: 'mailto:ariez.dayson10@gmail.com' },
-];
 ---
 <Base>
-  <section class="pt-10 pb-4 sm:pt-16">
-    <h1
-      class="measure-wide text-balance font-semibold tracking-[-0.03em]"
-      style="font-size: clamp(2.1rem, 1.35rem + 3.6vw, 4rem); line-height: 1.06;"
-    >
-      I build small web tools
-      {' '}
-      <span class="text-muted">and showcase them.</span>
+  <section class="pt-6 pb-2 sm:pt-10">
+    <p class="label">// portfolio</p>
+    <h1 class="hero-title mt-4 text-ink">
+      I build small web things and write down what I learned.
     </h1>
 
-    <p class="measure hero-lede text-base leading-relaxed text-muted">
-      Software you can open in a browser and poke at, plus the reasoning that goes
-      into it: what I measured, what I got wrong, what I'd change.
+    <p class="measure mt-6 text-muted">
+      Usually a tool I wanted and couldn't find. I keep the parts that surprised me:
+      the assumption that broke, the number that looked right and wasn't.
     </p>
-
-    <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm">
-      {links.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            class="text-muted underline decoration-line decoration-1 underline-offset-3 hover:text-accent hover:decoration-accent"
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
   </section>
 
-  <section aria-labelledby="work" class="mt-20">
-    <h2 id="work" class="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-      Selected work
-    </h2>
+  <section aria-labelledby="work" class="mt-14">
+    <h2 id="work" class="label border-b-2 border-line pb-3">Selected work</h2>
 
-    <div class="mt-4">
+    <div class="mt-6 grid gap-6 sm:grid-cols-2">
       {projects.length === 0 && (
-        <p class="py-6 text-sm text-muted">
-          No featured projects yet.
-        </p>
+        <p class="py-6 text-sm text-muted">Nothing here yet.</p>
       )}
       {projects.map((project) => (
         <ProjectCard
@@ -60,12 +34,15 @@ const links = [
           year={project.data.year}
           stack={project.data.stack}
           status={project.data.status}
+          repo={project.data.repo}
+          demo={project.data.demo}
+          href={project.data.href}
         />
       ))}
     </div>
 
-    <a href="/projects" class="mt-6 inline-block font-mono text-sm text-accent hover:underline">
-      all projects →
+    <a href="/projects" class="link mt-8 inline-block font-mono text-sm">
+      All projects →
     </a>
   </section>
 </Base>
