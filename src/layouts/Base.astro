@@ -7,12 +7,15 @@ interface Props {
   description?: string;
   /** Width x height of an image that describes this page in a link preview. */
   ogImage?: string;
+  /** Keep a page out of search results. Used for unlisted pages. */
+  noindex?: boolean;
 }
 
 const {
   title = 'Ariez Dayson - developer',
   description = 'Personal projects, write-ups and experiments.',
   ogImage = '/og.svg',
+  noindex = false,
 } = Astro.props;
 
 const year = new Date().getFullYear();
@@ -36,6 +39,7 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
